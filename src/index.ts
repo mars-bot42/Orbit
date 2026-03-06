@@ -45,10 +45,11 @@ function isSetupComplete(): boolean {
 bot.use(async (ctx, next) => {
   if (isSetupComplete()) return next();
 
-  // Always allow /setup command and setup:* callbacks
+  // Always allow /setup command, setup:* callbacks, and setup text input
   const text = ctx.message?.text ?? "";
   if (text.startsWith("/setup")) return next();
   if (ctx.callbackQuery?.data?.startsWith("setup:")) return next();
+  if (ctx.message && getSetting("setup_step")) return next();
 
   // Block everything else — prompt user to run /setup
   if (ctx.message) {
