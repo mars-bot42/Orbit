@@ -442,9 +442,9 @@ export class InteractiveSession {
   private async uploadNewFiles() {
     const cwd = resolvePath(this.cwd);
 
-    // Get modified tracked files + untracked files, one filename per line
+    // Get modified/deleted tracked files with status, and untracked (new) files
     const proc = Bun.spawn(
-      ["git", "-c", "core.quotePath=false", "diff", "--name-only"],
+      ["git", "-c", "core.quotePath=false", "diff", "--name-status"],
       { cwd, stdout: "pipe", stderr: "ignore" },
     );
     const untrackedProc = Bun.spawn(
@@ -458,12 +458,31 @@ export class InteractiveSession {
     ]);
     await Promise.all([proc.exited, untrackedProc.exited]);
 
-    const files = [...diffOutput.trim().split("\n"), ...untrackedOutput.trim().split("\n")].filter(Boolean);
+    // Parse tracked changes: "M\tfile.md", "D\tfile.md", etc.
+    const tracked = diffOutput.trim().split("\n").filter(Boolean).map((line) => {
+      const [status, ...rest] = line.split("\t");
+      return { status: status as string, file: rest.join("\t") };
+    });
+    // Untracked files are all new additions
+    const untracked = untrackedOutput.trim().split("\n").filter(Boolean).map((file) => ({
+      status: "A",
+      file,
+    }));
 
-    if (files.length === 0) return;
-    console.log(`[${this.id}] changed files: ${files.join(", ")}`);
+    const changes = [...tracked, ...untracked];
+    if (changes.length === 0) return;
+    console.log(`[${this.id}] changed files: ${changes.map((c) => `${c.status} ${c.file}`).join(", ")}`);
 
-    for (const file of files) {
+    // Send status summary
+    const statusIcons: Record<string, string> = { A: "📄", M: "✏️", D: "🗑" };
+    const summary = changes
+      .map((c) => `${statusIcons[c.status] ?? "🔧"} \`${c.file}\``)
+      .join("\n");
+    await this.replyTarget.send(summary);
+
+    // Upload non-deleted files with matching extensions
+    for (const { status, file } of changes) {
+      if (status === "D") continue;
       const ext = file.slice(file.lastIndexOf(".")).toLowerCase();
       if (!FILE_EXTENSIONS_TO_UPLOAD.has(ext)) continue;
 
