@@ -12,6 +12,7 @@ export const cn: Record<TranslationKey, string> = {
   "setup.btn_chinese": "\u4e2d\u6587",
   "setup.existing_url_prompt": "\u53d1\u9001\u4f60\u5df2\u6709 OrbitOS \u4ed3\u5e93\u7684 GitHub URL\u3002",
   "setup.skipped": "_\u5df2\u8df3\u8fc7\u8bbe\u7f6e\u3002\u4f60\u53ef\u4ee5\u7a0d\u540e\u8fd0\u884c /setup\u3002_",
+  "setup.required": "请先运行 /setup 来配置你的知识库，然后才能使用 Orbit。",
   "setup.lang_chosen": "\u8bed\u8a00\uff1a`{{lang}}`\n\n\u4f60\u7684\u77e5\u8bc6\u5e93\u4ed3\u5e93\u53eb\u4ec0\u4e48\u540d\u5b57\uff1f\u53d1\u9001\u4e00\u4e2a\u540d\u79f0\uff0c\u5982 `my-vault` \u6216 `OrbitOS`\u3002",
   "setup.invalid_url": "\u8bf7\u53d1\u9001\u4e00\u4e2a\u6709\u6548\u7684 GitHub URL\u3002",
   "setup.invalid_name": "\u540d\u79f0\u65e0\u6548\u3002\u8bf7\u4f7f\u7528\u5b57\u6bcd\u3001\u6570\u5b57\u548c\u8fde\u5b57\u7b26\u3002",
