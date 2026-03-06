@@ -25,6 +25,10 @@ function buildVaultSystemPrompt(): string {
   return `${t("prompt.telegram_base")} ${t("prompt.vault_extra")} ${t("prompt.no_interactive_tools")}`;
 }
 
+function buildInboxSystemPrompt(): string {
+  return `${t("prompt.telegram_base")} ${t("prompt.inbox_extra")} ${t("prompt.vault_extra")} ${t("prompt.no_interactive_tools")}`;
+}
+
 function buildCodingSystemPrompt(planMode = false): string {
   let prompt = `${t("prompt.telegram_base")} ${t("prompt.coding_extra")}`;
   const vaultAlias = getSetting("default_workspace");
@@ -41,7 +45,7 @@ function buildCodingSystemPrompt(planMode = false): string {
   return prompt;
 }
 
-export type SessionMode = "vault" | "coding";
+export type SessionMode = "vault" | "coding" | "inbox";
 const FILE_EXTENSIONS_TO_UPLOAD = new Set([
   ".md", ".txt",
   ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg",
@@ -200,7 +204,9 @@ export class InteractiveSession {
       "--verbose",
       "--dangerously-skip-permissions",
       "--max-turns", "25",
-      "--system-prompt", this.mode === "coding" ? buildCodingSystemPrompt(this.planMode) : buildVaultSystemPrompt(),
+      "--system-prompt", this.mode === "coding" ? buildCodingSystemPrompt(this.planMode)
+        : this.mode === "inbox" ? buildInboxSystemPrompt()
+        : buildVaultSystemPrompt(),
     ];
     if (this.model) args.push("--model", this.model);
     if (this.claudeSessionId) args.push("-r", this.claudeSessionId);
@@ -422,7 +428,7 @@ export class InteractiveSession {
         this.onPlanReady(this.planText);
       }
 
-      if (this.mode === "vault" && this.workspaceAlias && this.workspaceAlias === getSetting("default_workspace")) {
+      if ((this.mode === "vault" || this.mode === "inbox") && this.workspaceAlias && this.workspaceAlias === getSetting("default_workspace")) {
         await this.uploadNewFiles();
         await this.maybeAutoSync();
       }
