@@ -73,6 +73,7 @@ export const en = {
   "coding.executing_plan": "Executing plan...",
   "coding.plan_not_found": "Plan not found. The plan may have expired. Please start a new coding session.",
   "coding.topic_failed": "Failed to create a topic for this coding session.",
+  "coding.worktree_failed": "⚠️ Failed to create isolated worktree. Session aborted to protect the main branch.",
 
   // --- Done command ---
   "done.use_in_topic": "_Use /done inside a coding topic._",

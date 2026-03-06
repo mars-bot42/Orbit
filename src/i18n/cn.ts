@@ -75,6 +75,7 @@ export const cn: Record<TranslationKey, string> = {
   "coding.btn_revise": "修改...",
   "coding.executing_plan": "正在执行计划...",
   "coding.topic_failed": "无法为此编码会话创建主题。",
+  "coding.worktree_failed": "⚠️ 创建独立 worktree 失败，为保护主分支已中止会话。",
 
   // --- Done 命令 ---
   "done.use_in_topic": "_请在编码主题中使用 /done。_",

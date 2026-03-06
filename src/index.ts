@@ -820,8 +820,14 @@ function toBranchName(task: string): string {
 }
 
 async function createWorktree(wsPath: string, alias: string, task: string): Promise<{ worktreePath: string; branch: string } | null> {
+  // Resolve path to handle ~ and relative paths
+  wsPath = resolvePath(wsPath);
+
   // Check if workspace is a git repo
-  if (!existsSync(`${wsPath}/.git`)) return null;
+  if (!existsSync(`${wsPath}/.git`)) {
+    console.log(`[createWorktree] ${wsPath} is not a git repo, skipping worktree`);
+    return null;
+  }
 
   // Pull latest from remote before creating worktree
   try {
@@ -886,8 +892,22 @@ async function createWorktree(wsPath: string, alias: string, task: string): Prom
 
   if (await proc.exited !== 0) {
     const stderr = await new Response(proc.stderr).text();
-    console.error(`Failed to create worktree: ${stderr}`);
-    return null;
+    console.warn(`Worktree creation failed, pruning and retrying: ${stderr.trim()}`);
+
+    // Prune stale worktrees and retry once
+    await Bun.spawn(["git", "worktree", "prune"], { cwd: wsPath, stdout: "ignore", stderr: "ignore" }).exited;
+
+    const retry = Bun.spawn(["git", "worktree", "add", worktreePath, "-b", branch], {
+      cwd: wsPath,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+
+    if (await retry.exited !== 0) {
+      const retryStderr = await new Response(retry.stderr).text();
+      console.error(`Failed to create worktree after retry: ${retryStderr.trim()}`);
+      return null;
+    }
   }
 
   return { worktreePath, branch };
@@ -905,7 +925,16 @@ async function startCodingSession(ctx: Context, alias: string, task: string) {
 
   try {
     // Create worktree if workspace is a git repo
-    const worktree = await createWorktree(ws.path, alias, task);
+    const resolvedWsPath = resolvePath(ws.path);
+    const isGitRepo = existsSync(`${resolvedWsPath}/.git`);
+    const worktree = isGitRepo ? await createWorktree(ws.path, alias, task) : null;
+
+    if (isGitRepo && !worktree) {
+      // Worktree creation failed for a git repo — refuse to run on main repo
+      await ctx.reply(t("coding.worktree_failed"), { parse_mode: "Markdown" });
+      return;
+    }
+
     const sessionCwd = worktree?.worktreePath ?? ws.path;
 
     const topic = await ctx.api.createForumTopic(chatId, topicName);
@@ -1038,6 +1067,8 @@ async function handleTopicReply(ctx: Context, prompt: string, threadId: number) 
       workspaceAlias: row?.workspace_alias ?? getSetting("default_workspace"),
       mode: (row?.mode as SessionMode) ?? "vault",
       claudeSessionId: row?.claude_session_id,
+      worktreePath: row?.worktree_path,
+      worktreeBranch: row?.worktree_branch,
     });
     registerSession(session);
   } else {
