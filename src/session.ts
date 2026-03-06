@@ -492,7 +492,7 @@ export class InteractiveSession {
 
     const pushStr = ws?.sync ? " && git push" : "";
 
-    const proc = Bun.spawn(["sh", "-c", `git add -A && git diff --cached --quiet || git commit -m 'orbit: ${commitMsg}'${pushStr}`], {
+    const proc = Bun.spawn(["sh", "-c", `git add -A && git diff --cached --quiet || git -c user.name=Orbit -c user.email=orbit@bot commit -m 'orbit: ${commitMsg}'${pushStr}`], {
       cwd,
       stdout: "ignore",
       stderr: "pipe",

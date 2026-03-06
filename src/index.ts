@@ -638,7 +638,14 @@ async function handleSetupTextInput(ctx: Context, text: string, step: string) {
       // Init git, create GitHub repo, and push
       await Bun.spawn(["git", "init", "-b", "main"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "add", "-A"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
-      await Bun.spawn(["git", "commit", "-m", "Initial OrbitOS vault"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
+      const commitProc = Bun.spawn(
+        ["git", "-c", "user.name=Orbit", "-c", "user.email=orbit@bot", "commit", "-m", "Initial OrbitOS vault"],
+        { cwd: absPath, stdout: "ignore", stderr: "pipe" },
+      );
+      if (await commitProc.exited !== 0) {
+        const stderr = await new Response(commitProc.stderr).text();
+        console.error(`Initial commit failed: ${stderr}`);
+      }
 
       let repoUrl: string;
       try {
@@ -671,7 +678,10 @@ async function handleSetupTextInput(ctx: Context, text: string, step: string) {
       // Local only — no GitHub, but still init git for tracking
       await Bun.spawn(["git", "init", "-b", "main"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "add", "-A"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
-      await Bun.spawn(["git", "commit", "-m", "Initial OrbitOS vault"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
+      await Bun.spawn(
+        ["git", "-c", "user.name=Orbit", "-c", "user.email=orbit@bot", "commit", "-m", "Initial OrbitOS vault"],
+        { cwd: absPath, stdout: "ignore", stderr: "ignore" },
+      ).exited;
 
       addWorkspace(repoName, absPath, null, false);
       setSetting("default_workspace", repoName);
