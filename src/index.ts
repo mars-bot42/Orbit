@@ -570,7 +570,13 @@ bot.on("message:text", async (ctx) => {
   const threadId = ctx.message.message_thread_id;
 
   if (ctx.chat.type === "private") return handleDM(ctx, text);
-  if (threadId !== undefined) return handleTopicReply(ctx, text, threadId);
+  if (threadId !== undefined) {
+    const inboxThreadId = getSetting("inbox_thread_id");
+    if (inboxThreadId && String(threadId) === inboxThreadId) {
+      return handleInboxReply(ctx, text, threadId);
+    }
+    return handleTopicReply(ctx, text, threadId);
+  }
   return handleNewTopic(ctx, text);
 });
 
@@ -924,6 +930,31 @@ async function handleDM(ctx: Context, prompt: string) {
     registerSession(session);
   } else {
     session.updateReplyTarget(makeReplyTarget(ctx));
+  }
+
+  await session.send(prompt);
+}
+
+async function handleInboxReply(ctx: Context, prompt: string, threadId: number) {
+  const sessionId = `topic-${threadId}`;
+
+  let session = getSession(sessionId);
+  if (!session) {
+    const row = getSessionByThreadId(String(threadId));
+    session = new InteractiveSession({
+      id: row?.id ?? sessionId,
+      replyTarget: makeReplyTarget(ctx, threadId),
+      userId: String(ctx.from!.id),
+      threadId: String(threadId),
+      cwd: getDefaultCwd(),
+      mode: "inbox",
+      model: resolveModel(threadId),
+      workspaceAlias: getSetting("default_workspace"),
+      claudeSessionId: row?.claude_session_id,
+    });
+    registerSession(session);
+  } else {
+    session.updateReplyTarget(makeReplyTarget(ctx, threadId));
   }
 
   await session.send(prompt);
