@@ -636,7 +636,7 @@ async function handleSetupTextInput(ctx: Context, text: string, step: string) {
 
     if (config.GH_TOKEN) {
       // Init git, create GitHub repo, and push
-      await Bun.spawn(["git", "init"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
+      await Bun.spawn(["git", "init", "-b", "main"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "add", "-A"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "commit", "-m", "Initial OrbitOS vault"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
 
@@ -669,7 +669,7 @@ async function handleSetupTextInput(ctx: Context, text: string, step: string) {
       );
     } else {
       // Local only — no GitHub, but still init git for tracking
-      await Bun.spawn(["git", "init"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
+      await Bun.spawn(["git", "init", "-b", "main"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "add", "-A"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
       await Bun.spawn(["git", "commit", "-m", "Initial OrbitOS vault"], { cwd: absPath, stdout: "ignore", stderr: "ignore" }).exited;
 

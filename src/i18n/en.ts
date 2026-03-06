@@ -1,6 +1,6 @@
 export const en = {
   // --- Setup / onboarding ---
-  "setup.already_set_up": "Already set up with default workspace *{{alias}}*. Use /ws_default to change it.",
+  "setup.already_set_up": "Already set up with default workspace `{{alias}}`. Use /ws_default to change it.",
   "setup.welcome": "Welcome to Orbit! Let's set up your vault.",
   "setup.btn_new": "Create new vault",
   "setup.btn_existing": "Connect existing repo",
@@ -10,18 +10,18 @@ export const en = {
   "setup.btn_chinese": "\u4e2d\u6587",
   "setup.existing_url_prompt": "Send the GitHub URL of your existing OrbitOS repo.",
   "setup.skipped": "_Setup skipped. You can run /setup later._",
-  "setup.lang_chosen": "Language: *{{lang}}*\n\nWhat should your vault repo be called? Send a name like `my-vault` or `OrbitOS`.",
+  "setup.lang_chosen": "Language: `{{lang}}`\n\nWhat should your vault repo be called? Send a name like `my-vault` or `OrbitOS`.",
   "setup.invalid_url": "Please send a valid GitHub URL.",
   "setup.invalid_name": "Invalid name. Use letters, numbers, and hyphens.",
-  "setup.repo_name_taken": "The repo name *{{name}}* is already taken on GitHub. Please choose a different name.",
-  "setup.creating_vault": "Creating vault *{{name}}* ({{lang}})...",
+  "setup.repo_name_taken": "The repo name `{{name}}` is already taken on GitHub. Please choose a different name.",
+  "setup.creating_vault": "Creating vault `{{name}}` ({{lang}})...",
   "setup.clone_failed": "Clone failed: {{error}}",
   "setup.lang_folder_missing": "Language folder {{lang}} not found in the template.",
-  "setup.vault_created_gh": "Vault created and set as default workspace *{{name}}*\nRepo: {{url}}\nPath: {{path}}\n\n_Now run /setup in your forum group to create Daily and Inbox topics._",
+  "setup.vault_created_gh": "Vault created and set as default workspace `{{name}}`\nRepo: {{url}}\nPath: {{path}}\n\n_Now run /setup in your forum group to create Daily and Inbox topics._",
   "setup.vault_created_gh_fail": "Vault created locally but GitHub repo creation failed: {{error}}\n\nSet as default workspace anyway. You can push manually later.",
-  "setup.vault_created_local": "Vault created locally as default workspace *{{name}}*\nPath: {{path}}\n\nNo GH\\_TOKEN set \u2014 sync disabled. Add it to .env to enable GitHub sync.\n_Run /setup in your forum group to create Daily and Inbox topics._",
-  "setup.cloning": "Cloning *{{alias}}*...",
-  "setup.clone_done": "Vault cloned and set as default workspace *{{alias}}*\nPath: {{path}}\n\n_Now run /setup in your forum group to create Daily and Inbox topics._",
+  "setup.vault_created_local": "Vault created locally as default workspace `{{name}}`\nPath: {{path}}\n\nNo GH\\_TOKEN set \u2014 sync disabled. Add it to .env to enable GitHub sync.\n_Run /setup in your forum group to create Daily and Inbox topics._",
+  "setup.cloning": "Cloning `{{alias}}`...",
+  "setup.clone_done": "Vault cloned and set as default workspace `{{alias}}`\nPath: {{path}}\n\n_Now run /setup in your forum group to create Daily and Inbox topics._",
 
   // --- Forum topics ---
   "forum.already_set_up": "Forum topics are already set up.",
@@ -37,14 +37,14 @@ export const en = {
   // --- Workspace commands ---
   "ws.add_usage": "Usage: /ws_add <alias> <path|git-url>",
   "ws.remove_usage": "Usage: /ws_remove <alias>",
-  "ws.removed": "Workspace *{{alias}}* removed.",
-  "ws.not_found": "Workspace *{{alias}}* not found.",
+  "ws.removed": "Workspace `{{alias}}` removed.",
+  "ws.not_found": "Workspace `{{alias}}` not found.",
   "ws.default_usage": "Usage: /ws_default <alias>",
-  "ws.default_set": "Default workspace set to *{{alias}}*.",
+  "ws.default_set": "Default workspace set to `{{alias}}`.",
   "ws.none": "No workspaces configured.",
   "ws.cloning": "Cloning into workspaces/{{alias}}...",
-  "ws.added_sync": "Workspace *{{alias}}* added (sync enabled)\nPath: {{path}}",
-  "ws.added": "Workspace *{{alias}}* added\nPath: {{path}}",
+  "ws.added_sync": "Workspace `{{alias}}` added (sync enabled)\nPath: {{path}}",
+  "ws.added": "Workspace `{{alias}}` added\nPath: {{path}}",
 
   // --- Session commands ---
   "session.ended": "_Session ended. Send a message to start a new one._",
@@ -57,15 +57,15 @@ export const en = {
   "coding.btn_new": "+ New project",
   "coding.send_url": "Send the GitHub repo URL to clone (e.g. `https://github.com/user/repo`).",
   "coding.ws_not_found": "Workspace not found.",
-  "coding.ws_selected": "Workspace *{{alias}}* selected. Send a task description or GitHub issue/PR URL.",
-  "coding.already_exists": "Workspace *{{alias}}* already exists. Send a task description or GitHub issue/PR URL.",
-  "coding.cloned": "Cloned *{{alias}}*. Now send a task description or GitHub issue/PR URL.",
+  "coding.ws_selected": "Workspace `{{alias}}` selected. Send a task description or GitHub issue/PR URL.",
+  "coding.already_exists": "Workspace `{{alias}}` already exists. Send a task description or GitHub issue/PR URL.",
+  "coding.cloned": "Cloned `{{alias}}`. Now send a task description or GitHub issue/PR URL.",
   "coding.btn_clone": "Clone existing repo",
   "coding.btn_create": "Create new repo",
   "coding.send_name": "What should the new repo be called? Send a name like `my-project`.",
-  "coding.repo_name_taken": "The repo name *{{name}}* is already taken on GitHub. Please choose a different name.",
-  "coding.creating_repo": "Creating repo *{{name}}*...",
-  "coding.repo_created": "Repo *{{name}}* created. Now send a task description or GitHub issue/PR URL.",
+  "coding.repo_name_taken": "The repo name `{{name}}` is already taken on GitHub. Please choose a different name.",
+  "coding.creating_repo": "Creating repo `{{name}}`...",
+  "coding.repo_created": "Repo `{{name}}` created. Now send a task description or GitHub issue/PR URL.",
   "coding.plan_ready": "Plan ready. Approve to start execution with fresh context, or reply with feedback to revise.",
   "coding.btn_approve": "Approve",
   "coding.btn_revise": "Revise...",
@@ -87,7 +87,7 @@ export const en = {
   "pr.gh_failed": "_Failed to fetch PRs. Is GH\\_TOKEN configured?_",
   "pr.no_pr": "_No PR found for branch `{{branch}}`._",
   "pr.no_repo": "_Could not determine repository._",
-  "pr.no_comments": "PR #{{number}}: *{{title}}*\n{{url}}\n\n_No comments yet._",
+  "pr.no_comments": "PR #{{number}}: `{{title}}`\n{{url}}\n\n_No comments yet._",
   "pr.feeding": "_Feeding {{count}} PR comment(s) to Claude..._",
 
   // --- Status indicators ---
@@ -118,8 +118,8 @@ export const en = {
   "prompt.coding_vault_access": "You also have read access to the user's OrbitOS vault at: {{path}}. You can use Read, Glob, and Grep with absolute paths to reference vault content (projects, research, daily notes, wiki, etc.). Vault structure: 00_\u6536\u4ef6\u7bb1 (inbox), 10_\u65e5\u8bb0 (daily), 20_\u9879\u76ee (projects), 30_\u7814\u7a76 (research), 40_\u77e5\u8bc6\u5e93 (wiki), 50_\u8d44\u6e90 (resources), 90_\u8ba1\u5212 (plans), 99_\u7cfb\u7edf (system). Do NOT write to the vault from coding sessions \u2014 only read for context.",
 
   // --- Model selection ---
-  "models.select": "Current model: *{{current}}*. Choose a model:",
-  "models.set": "Model set to *{{model}}*. New sessions will use this model.",
+  "models.select": "Current model: `{{current}}`. Choose a model:",
+  "models.set": "Model set to `{{model}}`. New sessions will use this model.",
 
   // --- Error messages ---
   "error.prefix": "*Error:* {{message}}",

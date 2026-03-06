@@ -2,7 +2,7 @@ import type { TranslationKey } from "./en";
 
 export const cn: Record<TranslationKey, string> = {
   // --- \u8bbe\u7f6e / \u5f15\u5bfc ---
-  "setup.already_set_up": "\u5df2\u8bbe\u7f6e\u9ed8\u8ba4\u5de5\u4f5c\u533a *{{alias}}*\u3002\u4f7f\u7528 /ws_default \u66f4\u6539\u3002",
+  "setup.already_set_up": "\u5df2\u8bbe\u7f6e\u9ed8\u8ba4\u5de5\u4f5c\u533a `{{alias}}`\u3002\u4f7f\u7528 /ws_default \u66f4\u6539\u3002",
   "setup.welcome": "\u6b22\u8fce\u4f7f\u7528 Orbit\uff01\u8ba9\u6211\u4eec\u6765\u8bbe\u7f6e\u4f60\u7684\u77e5\u8bc6\u5e93\u3002",
   "setup.btn_new": "\u521b\u5efa\u65b0\u77e5\u8bc6\u5e93",
   "setup.btn_existing": "\u8fde\u63a5\u5df2\u6709\u4ed3\u5e93",
@@ -12,18 +12,18 @@ export const cn: Record<TranslationKey, string> = {
   "setup.btn_chinese": "\u4e2d\u6587",
   "setup.existing_url_prompt": "\u53d1\u9001\u4f60\u5df2\u6709 OrbitOS \u4ed3\u5e93\u7684 GitHub URL\u3002",
   "setup.skipped": "_\u5df2\u8df3\u8fc7\u8bbe\u7f6e\u3002\u4f60\u53ef\u4ee5\u7a0d\u540e\u8fd0\u884c /setup\u3002_",
-  "setup.lang_chosen": "\u8bed\u8a00\uff1a*{{lang}}*\n\n\u4f60\u7684\u77e5\u8bc6\u5e93\u4ed3\u5e93\u53eb\u4ec0\u4e48\u540d\u5b57\uff1f\u53d1\u9001\u4e00\u4e2a\u540d\u79f0\uff0c\u5982 `my-vault` \u6216 `OrbitOS`\u3002",
+  "setup.lang_chosen": "\u8bed\u8a00\uff1a`{{lang}}`\n\n\u4f60\u7684\u77e5\u8bc6\u5e93\u4ed3\u5e93\u53eb\u4ec0\u4e48\u540d\u5b57\uff1f\u53d1\u9001\u4e00\u4e2a\u540d\u79f0\uff0c\u5982 `my-vault` \u6216 `OrbitOS`\u3002",
   "setup.invalid_url": "\u8bf7\u53d1\u9001\u4e00\u4e2a\u6709\u6548\u7684 GitHub URL\u3002",
   "setup.invalid_name": "\u540d\u79f0\u65e0\u6548\u3002\u8bf7\u4f7f\u7528\u5b57\u6bcd\u3001\u6570\u5b57\u548c\u8fde\u5b57\u7b26\u3002",
-  "setup.repo_name_taken": "\u4ed3\u5e93\u540d *{{name}}* \u5728 GitHub \u4e0a\u5df2\u88ab\u4f7f\u7528\u3002\u8bf7\u9009\u62e9\u5176\u4ed6\u540d\u79f0\u3002",
-  "setup.creating_vault": "\u6b63\u5728\u521b\u5efa\u77e5\u8bc6\u5e93 *{{name}}* ({{lang}})...",
+  "setup.repo_name_taken": "\u4ed3\u5e93\u540d `{{name}}` \u5728 GitHub \u4e0a\u5df2\u88ab\u4f7f\u7528\u3002\u8bf7\u9009\u62e9\u5176\u4ed6\u540d\u79f0\u3002",
+  "setup.creating_vault": "\u6b63\u5728\u521b\u5efa\u77e5\u8bc6\u5e93 `{{name}}` ({{lang}})...",
   "setup.clone_failed": "\u514b\u9686\u5931\u8d25\uff1a{{error}}",
   "setup.lang_folder_missing": "\u6a21\u677f\u4e2d\u672a\u627e\u5230\u8bed\u8a00\u6587\u4ef6\u5939 {{lang}}\u3002",
-  "setup.vault_created_gh": "\u77e5\u8bc6\u5e93\u5df2\u521b\u5efa\u5e76\u8bbe\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a *{{name}}*\n\u4ed3\u5e93\uff1a{{url}}\n\u8def\u5f84\uff1a{{path}}\n\n_\u73b0\u5728\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
+  "setup.vault_created_gh": "\u77e5\u8bc6\u5e93\u5df2\u521b\u5efa\u5e76\u8bbe\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a `{{name}}`\n\u4ed3\u5e93\uff1a{{url}}\n\u8def\u5f84\uff1a{{path}}\n\n_\u73b0\u5728\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
   "setup.vault_created_gh_fail": "\u77e5\u8bc6\u5e93\u5df2\u5728\u672c\u5730\u521b\u5efa\uff0c\u4f46 GitHub \u4ed3\u5e93\u521b\u5efa\u5931\u8d25\uff1a{{error}}\n\n\u5df2\u8bbe\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a\u3002\u4f60\u53ef\u4ee5\u7a0d\u540e\u624b\u52a8\u63a8\u9001\u3002",
-  "setup.vault_created_local": "\u77e5\u8bc6\u5e93\u5df2\u5728\u672c\u5730\u521b\u5efa\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a *{{name}}*\n\u8def\u5f84\uff1a{{path}}\n\n\u672a\u8bbe\u7f6e GH\\_TOKEN \u2014 \u540c\u6b65\u5df2\u7981\u7528\u3002\u5728 .env \u4e2d\u6dfb\u52a0\u4ee5\u542f\u7528 GitHub \u540c\u6b65\u3002\n_\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
-  "setup.cloning": "\u6b63\u5728\u514b\u9686 *{{alias}}*...",
-  "setup.clone_done": "\u77e5\u8bc6\u5e93\u5df2\u514b\u9686\u5e76\u8bbe\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a *{{alias}}*\n\u8def\u5f84\uff1a{{path}}\n\n_\u73b0\u5728\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
+  "setup.vault_created_local": "\u77e5\u8bc6\u5e93\u5df2\u5728\u672c\u5730\u521b\u5efa\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a `{{name}}`\n\u8def\u5f84\uff1a{{path}}\n\n\u672a\u8bbe\u7f6e GH\\_TOKEN \u2014 \u540c\u6b65\u5df2\u7981\u7528\u3002\u5728 .env \u4e2d\u6dfb\u52a0\u4ee5\u542f\u7528 GitHub \u540c\u6b65\u3002\n_\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
+  "setup.cloning": "\u6b63\u5728\u514b\u9686 `{{alias}}`...",
+  "setup.clone_done": "\u77e5\u8bc6\u5e93\u5df2\u514b\u9686\u5e76\u8bbe\u4e3a\u9ed8\u8ba4\u5de5\u4f5c\u533a `{{alias}}`\n\u8def\u5f84\uff1a{{path}}\n\n_\u73b0\u5728\u5728\u8bba\u575b\u7fa4\u7ec4\u4e2d\u8fd0\u884c /setup \u6765\u521b\u5efa Daily \u548c Inbox \u4e3b\u9898\u3002_",
 
   // --- \u8bba\u575b\u4e3b\u9898 ---
   "forum.already_set_up": "\u8bba\u575b\u4e3b\u9898\u5df2\u8bbe\u7f6e\u5b8c\u6210\u3002",
@@ -39,14 +39,14 @@ export const cn: Record<TranslationKey, string> = {
   // --- \u5de5\u4f5c\u533a\u547d\u4ee4 ---
   "ws.add_usage": "\u7528\u6cd5\uff1a/ws_add <\u522b\u540d> <\u8def\u5f84|git-url>",
   "ws.remove_usage": "\u7528\u6cd5\uff1a/ws_remove <\u522b\u540d>",
-  "ws.removed": "\u5de5\u4f5c\u533a *{{alias}}* \u5df2\u5220\u9664\u3002",
-  "ws.not_found": "\u5de5\u4f5c\u533a *{{alias}}* \u672a\u627e\u5230\u3002",
+  "ws.removed": "\u5de5\u4f5c\u533a `{{alias}}` \u5df2\u5220\u9664\u3002",
+  "ws.not_found": "\u5de5\u4f5c\u533a `{{alias}}` \u672a\u627e\u5230\u3002",
   "ws.default_usage": "\u7528\u6cd5\uff1a/ws_default <\u522b\u540d>",
-  "ws.default_set": "\u9ed8\u8ba4\u5de5\u4f5c\u533a\u5df2\u8bbe\u4e3a *{{alias}}*\u3002",
+  "ws.default_set": "\u9ed8\u8ba4\u5de5\u4f5c\u533a\u5df2\u8bbe\u4e3a `{{alias}}`\u3002",
   "ws.none": "\u672a\u914d\u7f6e\u5de5\u4f5c\u533a\u3002",
   "ws.cloning": "\u6b63\u5728\u514b\u9686\u5230 workspaces/{{alias}}...",
-  "ws.added_sync": "\u5de5\u4f5c\u533a *{{alias}}* \u5df2\u6dfb\u52a0\uff08\u540c\u6b65\u5df2\u542f\u7528\uff09\n\u8def\u5f84\uff1a{{path}}",
-  "ws.added": "\u5de5\u4f5c\u533a *{{alias}}* \u5df2\u6dfb\u52a0\n\u8def\u5f84\uff1a{{path}}",
+  "ws.added_sync": "\u5de5\u4f5c\u533a `{{alias}}` \u5df2\u6dfb\u52a0\uff08\u540c\u6b65\u5df2\u542f\u7528\uff09\n\u8def\u5f84\uff1a{{path}}",
+  "ws.added": "\u5de5\u4f5c\u533a `{{alias}}` \u5df2\u6dfb\u52a0\n\u8def\u5f84\uff1a{{path}}",
 
   // --- \u4f1a\u8bdd\u547d\u4ee4 ---
   "session.ended": "_\u4f1a\u8bdd\u5df2\u7ed3\u675f\u3002\u53d1\u9001\u6d88\u606f\u5f00\u59cb\u65b0\u4f1a\u8bdd\u3002_",
@@ -59,15 +59,15 @@ export const cn: Record<TranslationKey, string> = {
   "coding.btn_new": "+ \u65b0\u9879\u76ee",
   "coding.send_url": "\u53d1\u9001\u8981\u514b\u9686\u7684 GitHub \u4ed3\u5e93 URL\uff08\u5982 `https://github.com/user/repo`\uff09\u3002",
   "coding.ws_not_found": "\u5de5\u4f5c\u533a\u672a\u627e\u5230\u3002",
-  "coding.ws_selected": "\u5de5\u4f5c\u533a *{{alias}}* \u5df2\u9009\u62e9\u3002\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
-  "coding.already_exists": "\u5de5\u4f5c\u533a *{{alias}}* \u5df2\u5b58\u5728\u3002\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
-  "coding.cloned": "\u5df2\u514b\u9686 *{{alias}}*\u3002\u73b0\u5728\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
+  "coding.ws_selected": "\u5de5\u4f5c\u533a `{{alias}}` \u5df2\u9009\u62e9\u3002\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
+  "coding.already_exists": "\u5de5\u4f5c\u533a `{{alias}}` \u5df2\u5b58\u5728\u3002\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
+  "coding.cloned": "\u5df2\u514b\u9686 `{{alias}}`\u3002\u73b0\u5728\u53d1\u9001\u4efb\u52a1\u63cf\u8ff0\u6216 GitHub issue/PR URL\u3002",
   "coding.btn_clone": "克隆已有仓库",
   "coding.btn_create": "创建新仓库",
   "coding.send_name": "新仓库叫什么名字？发送一个名称，如 `my-project`。",
-  "coding.repo_name_taken": "仓库名 *{{name}}* 在 GitHub 上已被使用。请选择其他名称。",
-  "coding.creating_repo": "正在创建仓库 *{{name}}*...",
-  "coding.repo_created": "仓库 *{{name}}* 已创建。现在发送任务描述或 GitHub issue/PR URL。",
+  "coding.repo_name_taken": "仓库名 `{{name}}` 在 GitHub 上已被使用。请选择其他名称。",
+  "coding.creating_repo": "正在创建仓库 `{{name}}`...",
+  "coding.repo_created": "仓库 `{{name}}` 已创建。现在发送任务描述或 GitHub issue/PR URL。",
   "coding.plan_not_found": "\u8ba1\u5212\u672a\u627e\u5230\u3002\u8ba1\u5212\u53ef\u80fd\u5df2\u8fc7\u671f\u3002\u8bf7\u542f\u52a8\u65b0\u7684\u7f16\u7801\u4f1a\u8bdd\u3002",
   "coding.plan_ready": "计划已就绪。批准后将以全新上下文开始执行，或回复反馈来修改计划。",
   "coding.btn_approve": "批准",
@@ -89,7 +89,7 @@ export const cn: Record<TranslationKey, string> = {
   "pr.gh_failed": "_\u83b7\u53d6 PR \u5931\u8d25\u3002GH\\_TOKEN \u662f\u5426\u5df2\u914d\u7f6e\uff1f_",
   "pr.no_pr": "_\u672a\u627e\u5230\u5206\u652f `{{branch}}` \u7684 PR\u3002_",
   "pr.no_repo": "_\u65e0\u6cd5\u786e\u5b9a\u4ed3\u5e93\u3002_",
-  "pr.no_comments": "PR #{{number}}: *{{title}}*\n{{url}}\n\n_\u6682\u65e0\u8bc4\u8bba\u3002_",
+  "pr.no_comments": "PR #{{number}}: `{{title}}`\n{{url}}\n\n_\u6682\u65e0\u8bc4\u8bba\u3002_",
   "pr.feeding": "_\u6b63\u5728\u5c06 {{count}} \u6761 PR \u8bc4\u8bba\u53d1\u9001\u7ed9 Claude..._",
 
   // --- \u72b6\u6001\u6307\u793a ---
@@ -120,8 +120,8 @@ export const cn: Record<TranslationKey, string> = {
   "prompt.coding_vault_access": "\u4f60\u8fd8\u53ef\u4ee5\u8bfb\u53d6\u7528\u6237\u7684 OrbitOS \u77e5\u8bc6\u5e93\uff0c\u4f4d\u4e8e\uff1a{{path}}\u3002\u4f60\u53ef\u4ee5\u4f7f\u7528 Read\u3001Glob \u548c Grep \u901a\u8fc7\u7edd\u5bf9\u8def\u5f84\u5f15\u7528\u77e5\u8bc6\u5e93\u5185\u5bb9\uff08\u9879\u76ee\u3001\u7814\u7a76\u3001\u65e5\u8bb0\u3001\u767e\u79d1\u7b49\uff09\u3002\u77e5\u8bc6\u5e93\u7ed3\u6784\uff1a00_\u6536\u4ef6\u7bb1\u300110_\u65e5\u8bb0\u300120_\u9879\u76ee\u300130_\u7814\u7a76\u300140_\u77e5\u8bc6\u5e93\u300150_\u8d44\u6e90\u300190_\u8ba1\u5212\u300199_\u7cfb\u7edf\u3002\u4e0d\u8981\u5728\u7f16\u7801\u4f1a\u8bdd\u4e2d\u5199\u5165\u77e5\u8bc6\u5e93 \u2014 \u4ec5\u8bfb\u53d6\u4ee5\u83b7\u53d6\u4e0a\u4e0b\u6587\u3002",
 
   // --- 模型选择 ---
-  "models.select": "当前模型：*{{current}}*。选择一个模型：",
-  "models.set": "模型已设为 *{{model}}*。新会话将使用此模型。",
+  "models.select": "当前模型：`{{current}}`。选择一个模型：",
+  "models.set": "模型已设为 `{{model}}`。新会话将使用此模型。",
 
   // --- 错误消息 ---
   "error.prefix": "*\u9519\u8bef\uff1a* {{message}}",
