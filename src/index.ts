@@ -806,6 +806,42 @@ async function createWorktree(wsPath: string, alias: string, task: string): Prom
   // Check if workspace is a git repo
   if (!existsSync(`${wsPath}/.git`)) return null;
 
+  // Pull latest from remote before creating worktree
+  try {
+    const headRef = Bun.spawn(
+      ["git", "symbolic-ref", "refs/remotes/origin/HEAD", "--short"],
+      { cwd: wsPath, stdout: "pipe", stderr: "ignore" }
+    );
+    let defaultBranch = (await new Response(headRef.stdout).text()).trim().replace("origin/", "");
+
+    // Fallback: try common branch names if symbolic-ref not set
+    if (!defaultBranch) {
+      for (const fallback of ["main", "master"]) {
+        const check = Bun.spawn(
+          ["git", "rev-parse", "--verify", `refs/remotes/origin/${fallback}`],
+          { cwd: wsPath, stdout: "ignore", stderr: "ignore" }
+        );
+        if (await check.exited === 0) {
+          defaultBranch = fallback;
+          break;
+        }
+      }
+    }
+
+    if (defaultBranch) {
+      const pull = Bun.spawn(
+        ["git", "pull", "--ff-only", "origin", defaultBranch],
+        { cwd: wsPath, stdout: "ignore", stderr: "pipe" }
+      );
+      if (await pull.exited !== 0) {
+        const stderr = await new Response(pull.stderr).text();
+        console.warn(`Pull before worktree failed (continuing): ${stderr.trim()}`);
+      }
+    }
+  } catch (e) {
+    console.warn(`Pre-worktree pull skipped: ${e}`);
+  }
+
   let branch = toBranchName(task);
   if (!branch) branch = "task";
 
