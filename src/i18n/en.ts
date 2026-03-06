@@ -10,6 +10,7 @@ export const en = {
   "setup.btn_chinese": "\u4e2d\u6587",
   "setup.existing_url_prompt": "Send the GitHub URL of your existing OrbitOS repo.",
   "setup.skipped": "_Setup skipped. You can run /setup later._",
+  "setup.required": "Please run /setup first to configure your vault before using Orbit.",
   "setup.lang_chosen": "Language: `{{lang}}`\n\nWhat should your vault repo be called? Send a name like `my-vault` or `OrbitOS`.",
   "setup.invalid_url": "Please send a valid GitHub URL.",
   "setup.invalid_name": "Invalid name. Use letters, numbers, and hyphens.",

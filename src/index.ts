@@ -36,6 +36,27 @@ bot.use(async (ctx, next) => {
   await next();
 });
 
+// --- Setup guard: block everything until /setup is complete ---
+
+function isSetupComplete(): boolean {
+  return !!getSetting("default_workspace");
+}
+
+bot.use(async (ctx, next) => {
+  if (isSetupComplete()) return next();
+
+  // Always allow /setup command and setup:* callbacks
+  const text = ctx.message?.text ?? "";
+  if (text.startsWith("/setup")) return next();
+  if (ctx.callbackQuery?.data?.startsWith("setup:")) return next();
+
+  // Block everything else — prompt user to run /setup
+  if (ctx.message) {
+    await ctx.reply(t("setup.required"), { parse_mode: "Markdown" });
+  }
+  // Silently ignore callback queries for non-setup flows
+});
+
 // --- Setup / onboarding ---
 
 const ORBITOS_TEMPLATE = "https://github.com/MarsWang42/OrbitOS";
@@ -73,8 +94,7 @@ async function sendSetupLang(ctx: Context) {
 async function sendSetupChoose(ctx: Context) {
   const keyboard = new InlineKeyboard()
     .text(t("setup.btn_new"), "setup:new").row()
-    .text(t("setup.btn_existing"), "setup:existing").row()
-    .text(t("setup.btn_skip"), "setup:skip");
+    .text(t("setup.btn_existing"), "setup:existing");
 
   await ctx.reply(
     t("setup.welcome"),
@@ -97,12 +117,6 @@ bot.callbackQuery("setup:existing", async (ctx) => {
   await ctx.editMessageText(t("setup.existing_url_prompt"));
 });
 
-bot.callbackQuery("setup:skip", async (ctx) => {
-  await ctx.answerCallbackQuery();
-  setSetting("setup_dismissed", "true");
-  await ctx.editMessageText(t("setup.skipped"), { parse_mode: "Markdown" });
-});
-
 bot.callbackQuery(/^setup:lang:(.+)$/, async (ctx) => {
   await ctx.answerCallbackQuery();
   const lang = ctx.match![1] as "EN" | "CN";
@@ -111,8 +125,7 @@ bot.callbackQuery(/^setup:lang:(.+)$/, async (ctx) => {
   // After choosing language, show setup options
   const keyboard = new InlineKeyboard()
     .text(t("setup.btn_new"), "setup:new").row()
-    .text(t("setup.btn_existing"), "setup:existing").row()
-    .text(t("setup.btn_skip"), "setup:skip");
+    .text(t("setup.btn_existing"), "setup:existing");
   await ctx.editMessageText(t("setup.welcome"), { reply_markup: keyboard });
 });
 
@@ -552,18 +565,6 @@ bot.on("message:text", async (ctx) => {
   const codingStep = getSetting("coding_step");
   if (ctx.chat.type === "supergroup" && codingStep) {
     return handleCodingTextInput(ctx, text, codingStep);
-  }
-
-  // Prompt setup if no default workspace configured (first use)
-  if (!getSetting("default_workspace") && !getSetting("setup_dismissed")) {
-    if (ctx.chat.type === "private") {
-      if (!getSetting("setup_lang")) {
-        await sendSetupLang(ctx);
-      } else {
-        await sendSetupChoose(ctx);
-      }
-      return;
-    }
   }
 
   const threadId = ctx.message.message_thread_id;
