@@ -334,14 +334,6 @@ bot.command("coding", async (ctx) => {
     return;
   }
 
-  // Block /coding in inbox topic
-  const codingThreadId = ctx.message?.message_thread_id;
-  const inboxThreadIdSetting = getSetting("inbox_thread_id");
-  if (inboxThreadIdSetting && String(codingThreadId) === inboxThreadIdSetting) {
-    await ctx.reply("Inbox topic is vault-only. Use /coding elsewhere.");
-    return;
-  }
-
   const workspaces = listWorkspaces();
   const defaultAlias = getSetting("default_workspace");
   // Show non-default workspaces (coding projects) + "New project"
