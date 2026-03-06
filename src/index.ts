@@ -48,6 +48,7 @@ bot.use(async (ctx, next) => {
   // Always allow /setup command, setup:* callbacks, and setup text input
   const text = ctx.message?.text ?? "";
   if (text.startsWith("/setup")) return next();
+  if (text.startsWith("/cancel")) return next();
   if (ctx.callbackQuery?.data?.startsWith("setup:")) return next();
   if (ctx.message && getSetting("setup_step")) return next();
 
@@ -246,6 +247,22 @@ bot.command("stop", async (ctx) => {
   } else {
     await ctx.reply(t("session.no_active"), { parse_mode: "Markdown" });
   }
+});
+
+// --- /cancel command ---
+
+bot.command("cancel", async (ctx) => {
+  const setupStep = getSetting("setup_step");
+  const codingStep = getSetting("coding_step");
+
+  if (setupStep) {
+    setSetting("setup_step", "");
+  }
+  if (codingStep) {
+    setSetting("coding_step", "");
+  }
+
+  await ctx.reply(t("cancel.done"), { parse_mode: "Markdown" });
 });
 
 // --- /done command ---
@@ -1239,6 +1256,7 @@ bot.start({
       { command: "ws_remove", description: t("cmd.ws_remove") },
       { command: "ws_default", description: t("cmd.ws_default") },
       { command: "models", description: t("cmd.models") },
+      { command: "cancel", description: t("cmd.cancel") },
     ]);
     startDailyCron();
   },
