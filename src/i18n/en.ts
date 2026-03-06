@@ -128,7 +128,11 @@ export const en = {
   "error.spawn_failed": "*Error:* Failed to spawn Claude Code.",
   "error.topic_failed": "Failed to create a topic for this session.",
 
+  // --- Cancel ---
+  "cancel.done": "_Cancelled. You can start over anytime._",
+
   // --- Bot command descriptions ---
+  "cmd.cancel": "Cancel the current multi-step operation",
   "cmd.setup": "Set up vault (DM) or forum topics (group)",
   "cmd.coding": "Start a coding session on a GitHub repo",
   "cmd.pr": "Fetch PR comments and feed to Claude (in coding topic)",

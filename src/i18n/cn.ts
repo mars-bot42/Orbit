@@ -130,7 +130,11 @@ export const cn: Record<TranslationKey, string> = {
   "error.spawn_failed": "*\u9519\u8bef\uff1a* \u65e0\u6cd5\u542f\u52a8 Claude Code\u3002",
   "error.topic_failed": "\u65e0\u6cd5\u4e3a\u6b64\u4f1a\u8bdd\u521b\u5efa\u4e3b\u9898\u3002",
 
+  // --- 取消 ---
+  "cancel.done": "_已取消。你可以随时重新开始。_",
+
   // --- \u673a\u5668\u4eba\u547d\u4ee4\u63cf\u8ff0 ---
+  "cmd.cancel": "取消当前多步骤操作",
   "cmd.setup": "\u8bbe\u7f6e\u77e5\u8bc6\u5e93\uff08\u79c1\u804a\uff09\u6216\u8bba\u575b\u4e3b\u9898\uff08\u7fa4\u7ec4\uff09",
   "cmd.coding": "\u5728 GitHub \u4ed3\u5e93\u4e0a\u542f\u52a8\u7f16\u7801\u4f1a\u8bdd",
   "cmd.pr": "\u83b7\u53d6 PR \u8bc4\u8bba\u5e76\u53d1\u9001\u7ed9 Claude\uff08\u5728\u7f16\u7801\u4e3b\u9898\u4e2d\uff09",
